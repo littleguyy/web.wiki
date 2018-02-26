@@ -11,4 +11,14 @@ itsoffset将让文件1延时2秒，map的文件1将调整音频流2秒延时。
 输入文件号：0或1；
 流号：0（视频）或1（音频）。
 
+```
+“-map 0:1” means first input file mentioned on the command-line and its stream 1 (audio)
+“-map 1:0” means second input file and stream 0 (video)
+“-map 1:1” means second input file and stream 1 (audio)
 
+“Itsoffset” is used with a specific amount of time that you want to apply to a file. If the audio is off by 1 second, you might type -itsoffset 1.0 (or -itsoffset 00:00:01.0000). Itsoffset applies to both streams of a file, and we use “map” to split out the stream we want to change. This is why we have to specify the input file twice, once for the stream we don’t change, and once for the stream we do change.
+
+I’ll talk more about how to find the correct time shortly.
+
+“-itsoffset 1.0 -i clip.mts” means to apply a 1 second delay to the input file clip.mts
+```
