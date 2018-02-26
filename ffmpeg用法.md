@@ -15,7 +15,7 @@ itsoffset将让文件1延时2秒，map的文件1将调整音频流2秒延时。
    - itsoffset正确方法：
       不要用`-vcodec copy -acodec copy`，不然不按最小时间单位转换视频和音频，导致`-itsoffset`无效。
 
-     `ffmpeg -y -i "2.mp4" -itsoffset 00:00:00.150 -i "2.mp4" -map 0:a -map 1:v "Video2.mp4"`
+     `ffmpeg -y -i "2.mp4" -itsoffset 00:00:00.150 -i "2.mp4" -map 0:a -map 1:v "Video2.mp4"`（音频向前移动X秒）
 
 # 解释
 “-map 0:1” means first input file mentioned on the command-line and its stream 1 (audio)
